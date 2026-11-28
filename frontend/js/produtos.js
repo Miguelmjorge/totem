@@ -137,13 +137,43 @@ async function carregarProdutos() {
   cardapio.textContent = "Carregando cardápio...";
 
   try {
-    const resposta = await fetch("/backend/public/cardapio.php");
+    let dados;
+    let demonstracao = false;
 
-    if (!resposta.ok) {
-      throw new Error("Não foi possível carregar o cardápio.");
+    try {
+      const resposta = await fetch("/backend/public/cardapio.php", {
+        cache: "no-store",
+      });
+
+      if (!resposta.ok) {
+        throw new Error(
+          `Não foi possível carregar o cardápio. HTTP ${resposta.status}`
+        );
+      }
+
+      dados = await resposta.json();
+
+    } catch (erro) {
+      // A prévia só é permitida no ambiente local.
+      const ambienteLocal = [
+        "localhost",
+        "127.0.0.1",
+        "[::1]",
+      ].includes(location.hostname);
+
+      if (!ambienteLocal) {
+        throw erro;
+      }
+
+      const respostaPreview = await fetch("../js/cardapio-preview.json");
+
+      if (!respostaPreview.ok) {
+        throw erro;
+      }
+
+      dados = await respostaPreview.json();
+      demonstracao = true;
     }
-
-    const dados = await resposta.json();
 
     if (
       !Array.isArray(dados.categorias) ||
@@ -193,6 +223,14 @@ async function carregarProdutos() {
     }
 
     cardapio.replaceChildren(conteudo);
+    if (demonstracao) {
+      const aviso = document.createElement('p');
+      aviso.textContent = 'Prévia local: catálogo de demonstração. Para registrar pedidos, inicie o servidor PHP e o banco de dados.';
+      aviso.setAttribute('role', 'status');
+      cardapio.prepend(aviso);
+    }
+    const alvo = document.getElementById(location.hash.slice(1));
+    if (alvo) alvo.scrollIntoView({block: 'start'});
   } catch (erro) {
     console.error(erro);
     cardapio.textContent =
@@ -201,3 +239,6 @@ async function carregarProdutos() {
 }
 
 carregarProdutos();
+window.addEventListener('pageshow', (evento) => {
+  if (evento.persisted) carregarProdutos();
+});
