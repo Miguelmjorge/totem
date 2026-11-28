@@ -139,15 +139,39 @@ async function carregarProdutos() {
   try {
     let dados;
     let demonstracao = false;
+
     try {
-      const resposta = await fetch("../../backend/public/cardapio.php", {cache: "no-store"});
-      if (!resposta.ok) throw new Error("Não foi possível carregar o cardápio.");
+      const resposta = await fetch("/backend/public/cardapio.php", {
+        cache: "no-store",
+      });
+
+      if (!resposta.ok) {
+        throw new Error(
+          `Não foi possível carregar o cardápio. HTTP ${resposta.status}`
+        );
+      }
+
       dados = await resposta.json();
+
     } catch (erro) {
-      if (!['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) throw erro;
-      const resposta = await fetch('../js/cardapio-preview.json');
-      if (!resposta.ok) throw erro;
-      dados = await resposta.json();
+      // A prévia só é permitida no ambiente local.
+      const ambienteLocal = [
+        "localhost",
+        "127.0.0.1",
+        "[::1]",
+      ].includes(location.hostname);
+
+      if (!ambienteLocal) {
+        throw erro;
+      }
+
+      const respostaPreview = await fetch("../js/cardapio-preview.json");
+
+      if (!respostaPreview.ok) {
+        throw erro;
+      }
+
+      dados = await respostaPreview.json();
       demonstracao = true;
     }
 
