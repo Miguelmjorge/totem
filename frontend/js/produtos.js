@@ -137,7 +137,7 @@ async function carregarProdutos() {
   cardapio.textContent = "Carregando cardápio...";
 
   try {
-    const resposta = await fetch("../../backend/public/cardapio.php");
+    const resposta = await fetch("/backend/public/cardapio.php");
 
     if (!resposta.ok) {
       throw new Error("Não foi possível carregar o cardápio.");
