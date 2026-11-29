@@ -46,4 +46,65 @@ INSERT INTO produtos (id_produto, nome, descricao, preco, disponivel, estoque, i
 (33, 'Salada de Frutas', 'Mix de frutas frescas da estação picadas (com opção de leite condensado ou mel).', 10.00, 0, 0, '../img/salada-frutas.jpg', 6),
 (34, 'Tortinha de Limão', 'Massa crocante, recheio cítrico e cobertura de suspiro leve.', 11.00, 0, 0, '../img/tortinha-limao.jpg', 6);
 
+
+USE cafeteria;
+
+START TRANSACTION;
+
+INSERT INTO produtos
+(id_produto, nome, descricao, preco, disponivel, estoque, imagem, id_categoria)
+VALUES
+-- Cafés Quentes
+(35, 'Café Americano',
+ 'Espresso diluído em água quente, suave e aromático.',
+ 7.50, 1, 50, '', 1),
+
+(36, 'Flat White',
+ 'Café espresso com leite vaporizado e uma fina camada de espuma.',
+ 12.50, 1, 50, '', 1),
+
+-- Cafés Gelados
+(37, 'Iced Caramel Latte',
+ 'Espresso com leite gelado, gelo e calda de caramelo.',
+ 14.50, 1, 50, '', 2),
+
+(38, 'Frappé de Baunilha',
+ 'Bebida cremosa de café, leite, gelo e baunilha.',
+ 15.00, 1, 50, '', 2),
+
+-- Outras Bebidas
+(39, 'Chá Gelado de Pêssego',
+ 'Chá refrescante com sabor de pêssego, servido com gelo.',
+ 8.50, 1, 50, '', 3),
+
+(40, 'Vitamina de Banana',
+ 'Banana batida com leite, cremosa e nutritiva.',
+ 10.00, 1, 50, '', 3),
+
+-- Pães e Omeletes
+(41, 'Croissant de Manteiga',
+ 'Massa folhada dourada, crocante por fora e macia por dentro.',
+ 9.00, 1, 50, '', 4),
+
+(42, 'Misto Quente',
+ 'Pão tostado na chapa com presunto e queijo derretido.',
+ 8.50, 1, 50, '', 4),
+
+-- Salgados
+(43, 'Enroladinho de Salsicha',
+ 'Massa macia assada com recheio de salsicha.',
+ 7.50, 1, 50, '', 5),
+
+(44, 'Pastel Assado de Frango',
+ 'Massa leve e dourada recheada com frango temperado.',
+ 9.00, 1, 50, '', 5),
+
+-- Bolos e Doces
+(45, 'Brownie de Chocolate',
+ 'Brownie macio por dentro com sabor intenso de chocolate.',
+ 11.00, 1, 50, '', 6),
+
+(46, 'Cookie de Chocolate',
+ 'Cookie amanteigado com gotas de chocolate.',
+ 7.00, 1, 50, '', 6);
 COMMIT;
