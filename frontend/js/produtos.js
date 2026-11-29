@@ -192,6 +192,7 @@ async function carregarProdutos() {
       4: "paes",
       5: "salgados",
       6: "doces",
+      7: "combos"
     };
 
     for (const categoria of dados.categorias) {
