@@ -471,11 +471,11 @@ body.pagina-inicial main {
   }
 }
 
-.tem-carrinho-flutuante footer {
+.tem-carrinho-flutuante:has(.carrinho-flutuante:not([hidden])) footer {
   padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
 }
 
-.carrinho-flutuante {
+.carrinho-flutuante:not([hidden]) {
   position: fixed;
   z-index: 20;
   right: max(1rem, env(safe-area-inset-right));

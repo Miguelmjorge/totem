@@ -3,8 +3,10 @@ const contadorCarrinho = linkCarrinhoFlutuante.querySelector(".carrinho-contador
 
 function atualizarCarrinhoFlutuante() {
   let quantidade = 0;
+  let aguardandoPagamento = false;
 
   try {
+    aguardandoPagamento = sessionStorage.getItem("laricafePedidoEmPagamento") !== null;
     const itens = JSON.parse(localStorage.getItem("laricafeCarrinho") || "[]");
     if (Array.isArray(itens)) {
       for (const item of itens) {
@@ -14,13 +16,17 @@ function atualizarCarrinhoFlutuante() {
       }
     }
   } catch {
-    // O atalho continua disponível para abrir o carrinho.
+    // Um carrinho ilegível não impede o acesso a um pedido em pagamento.
   }
 
+  linkCarrinhoFlutuante.hidden = quantidade === 0 && !aguardandoPagamento;
   contadorCarrinho.textContent = quantidade;
   contadorCarrinho.hidden = quantidade === 0;
   const unidade = quantidade === 1 ? "item" : "itens";
-  linkCarrinhoFlutuante.setAttribute("aria-label", "Meu pedido, " + quantidade + " " + unidade);
+  const rotulo = quantidade > 0
+    ? "Meu pedido, " + quantidade + " " + unidade
+    : "Meu pedido, aguardando pagamento";
+  linkCarrinhoFlutuante.setAttribute("aria-label", rotulo);
 }
 
 window.addEventListener("pageshow", atualizarCarrinhoFlutuante);
