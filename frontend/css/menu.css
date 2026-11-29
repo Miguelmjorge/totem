@@ -31,7 +31,7 @@ header h1 {
   font-size: 1.8rem;
 }
 
-header.header-cardapio {
+header.cabecalho-navegacao {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -39,7 +39,7 @@ header.header-cardapio {
   gap: 1rem;
 }
 
-.voltar-inicio {
+.link-voltar {
   display: inline-flex;
   align-items: center;
   gap: .5rem;
@@ -52,11 +52,11 @@ header.header-cardapio {
   text-decoration: none;
 }
 
-.voltar-inicio:hover {
+.link-voltar:hover {
   background: #fffdf81a;
 }
 
-.voltar-inicio:focus-visible {
+.link-voltar:focus-visible {
   outline: 2px solid #fffdf8;
   outline-offset: 3px;
 }
