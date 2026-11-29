@@ -223,11 +223,14 @@ botaoConfirmar.addEventListener("click", async () => {
   botaoConfirmar.textContent = "Pedido registrado";
 
   try {
-    // Guarda o ID antes de limpar o carrinho ou mudar de página.
+    // Guarda o ID para permitir a retomada do pagamento.
     sessionStorage.setItem(
       CHAVE_PAGAMENTO,
       String(pedidoConfirmado.id_pedido)
     );
+
+    // O servidor já confirmou o envio, mesmo se outra aba mudou o carrinho.
+    sessionStorage.removeItem(CHAVE_PENDENTE);
 
     sessionStorage.setItem("laricafeCarrinhoEmPagamento", JSON.stringify({
       idPedido: pedidoConfirmado.id_pedido,
@@ -237,10 +240,6 @@ botaoConfirmar.addEventListener("click", async () => {
     atualizarRetomadaPagamento();
 
     if (localStorage.getItem("laricafeCarrinho") === carrinhoSalvo) {
-      // Mantém os itens visíveis; o pedido existente bloqueia novo envio e edição.
-
-      sessionStorage.removeItem(CHAVE_PENDENTE);
-
       window.location.assign(
         `pagamento.html?id=${encodeURIComponent(pedidoConfirmado.id_pedido)}`
       );
@@ -255,7 +254,7 @@ botaoConfirmar.addEventListener("click", async () => {
     mensagemPedido.textContent +=
       "\nNão foi possível atualizar o carrinho. Não reenvie este pedido.";
   }
-}); 
+});
 
 atualizarRetomadaPagamento();
 
