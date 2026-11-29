@@ -59,6 +59,30 @@ function cancelarPedido(PDO $pdo, int $idPedido): string
     return 'cliente';
 }
 
+// A rotina que chama esta função deve abrir e concluir a transação.
+function expirarPedidoPendente(PDO $pdo, int $idPedido): bool
+{
+    bloquearPedidoComItens($pdo, $idPedido);
+
+    if (
+        consultarPagamentoDoPedido($pdo, $idPedido) !== null
+        || consultarMotivoCancelamento($pdo, $idPedido) !== null
+    ) {
+        return false;
+    }
+
+    $inserir = $pdo->prepare(
+        "INSERT INTO cancelamentos (id_pedido, motivo)
+         SELECT id_pedido, 'expirado'
+         FROM pedidos
+         WHERE id_pedido = ?
+           AND dt_pedido <= NOW() - INTERVAL 5 MINUTE"
+    );
+    $inserir->execute([$idPedido]);
+
+    return $inserir->rowCount() === 1;
+}
+
 function registrarPagamentoSimulado(PDO $pdo, array $dados): ?int
 {
     $idPedido = $dados['id_pedido'];
@@ -69,9 +93,24 @@ function registrarPagamentoSimulado(PDO $pdo, array $dados): ?int
     }
 
     $idPagamento = consultarPagamentoDoPedido($pdo, $idPedido);
-    if ($idPagamento !== null || $dados['resultado'] === 'recusado') {
-        return $idPagamento;
-    }
+    if ($idPagamento !== null) {
+    return $idPagamento;
+}
+
+$consultaPrazo = $pdo->prepare(
+    'SELECT 1 FROM pedidos
+     WHERE id_pedido = ?
+       AND dt_pedido <= NOW() - INTERVAL 5 MINUTE'
+);
+$consultaPrazo->execute([$idPedido]);
+
+if ($consultaPrazo->fetchColumn() !== false) {
+    throw new OperacaoPedidoInvalida('O prazo de pagamento expirou.', 409);
+}
+
+if ($dados['resultado'] === 'recusado') {
+    return null;
+}
 
     // Códigos adotados para a demonstração.
     $metodos = ['credito' => 1, 'debito' => 2, 'pix' => 3];
