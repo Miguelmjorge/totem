@@ -19,34 +19,8 @@ try {
 
     $pdo = conectarBanco();
 
-    $consultaCategorias = $pdo->query(
-        'SELECT id_categoria, nome_categoria, descricao
-         FROM categorias
-         WHERE disponibilidade = 1
-         ORDER BY id_categoria'
-    );
-
-    $consultaProdutos = $pdo->query(
-        'SELECT
-             p.id_produto,
-             p.id_categoria,
-             p.nome,
-             p.descricao,
-             p.preco,
-             p.imagem
-         FROM produtos AS p
-         INNER JOIN categorias AS c
-             ON c.id_categoria = p.id_categoria
-         WHERE p.disponivel = 1
-           AND p.estoque > 0
-           AND c.disponibilidade = 1
-         ORDER BY p.id_produto'
-    );
-
-    $cardapio = [
-        'categorias' => $consultaCategorias->fetchAll(),
-        'produtos' => $consultaProdutos->fetchAll(),
-    ];
+    require_once __DIR__ . '/../src/cardapio.php';
+    $cardapio = consultarCardapio($pdo);
 
     echo json_encode(
         $cardapio,
