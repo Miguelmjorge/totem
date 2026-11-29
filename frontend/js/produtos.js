@@ -72,6 +72,7 @@ function adicionarProduto(produto) {
   }
 
   localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho));
+  window.dispatchEvent(new Event("laricafe:carrinho"));
 }
 
 function criarCard(produto) {

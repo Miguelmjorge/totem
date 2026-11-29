@@ -18,10 +18,10 @@
 
     <h2>O café mais gostoso da Praia Grande</h2>
 
-    <p>Conheça nossas opções de cafés especiais,sucos, salgados, bolos, pães e tudo de bom que temos para você!</p>
+    <p>Conheça nossas opções de cafés especiais, sucos, salgados, bolos, pães e tudo de bom que temos para você!</p>
 
     <a href="pages/menu.html" class="btn-iniciar" id="btnIniciar">
-        TOQUE AQUI PARA INICIAR
+        Começar pedido <span aria-hidden="true">→</span>
     </a>
 
     <div class="animacao-graos" id="animacaoGraos">
@@ -44,7 +44,11 @@
 <script>
     const botao = document.getElementById("btnIniciar");
 
+    window.addEventListener("pageshow", () => document.body.classList.remove("animando"));
+
     botao.addEventListener("click", function(event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         event.preventDefault();
 
         document.body.classList.add("animando");

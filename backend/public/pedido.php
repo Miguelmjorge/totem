@@ -59,9 +59,13 @@ try {
     $pdo = conectarBanco();
 
     $consulta = $pdo->prepare(
-        'SELECT id_pedido, vl_total
-         FROM pedidos
-         WHERE id_pedido = ?'
+        'SELECT p.id_pedido, p.vl_total,
+        GREATEST(0, TIMESTAMPDIFF(SECOND, NOW(), p.dt_pedido + INTERVAL 5 MINUTE)) AS segundos_restantes,
+                EXISTS (SELECT 1 FROM pagamentos WHERE id_pedido = p.id_pedido) AS pago,
+                c.motivo AS motivo_cancelamento
+         FROM pedidos AS p
+         LEFT JOIN cancelamentos AS c ON c.id_pedido = p.id_pedido
+         WHERE p.id_pedido = ?'
     );
 
     $consulta->execute([$idPedido]);
@@ -77,6 +81,10 @@ try {
         'pedido' => [
             'id_pedido' => (int) $pedido['id_pedido'],
             'valor_total' => (string) $pedido['vl_total'],
+            'segundos_restantes' => (int) $pedido['segundos_restantes'],
+            'pago' => (bool) $pedido['pago'],
+            'cancelado' => $pedido['motivo_cancelamento'] !== null,
+            'motivo_cancelamento' => $pedido['motivo_cancelamento'],
         ],
     ]);
 } catch (Throwable $erro) {
