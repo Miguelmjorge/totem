@@ -229,6 +229,11 @@ botaoConfirmar.addEventListener("click", async () => {
       String(pedidoConfirmado.id_pedido)
     );
 
+    sessionStorage.setItem("laricafeCarrinhoEmPagamento", JSON.stringify({
+      idPedido: pedidoConfirmado.id_pedido,
+      carrinhoSalvo,
+    }));
+
     atualizarRetomadaPagamento();
 
     if (localStorage.getItem("laricafeCarrinho") === carrinhoSalvo) {
@@ -267,6 +272,7 @@ window.addEventListener("pageshow", (evento) => {
 
       carrinho = salvo;
       atualizarCarrinho();
+      mensagemPedido.textContent = "";
     } catch (erro) {
       console.error("Falha ao atualizar carrinho:", erro);
 

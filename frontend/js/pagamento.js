@@ -15,8 +15,39 @@ const instrucoes = {
     pix: "Escaneie o QR Code exibido na maquininha.",
 };
 
-function selecionarMetodo(metodo) {
-    if (!pedidoAtual || !Object.hasOwn(instrucoes, metodo)) {
+let pagamentoEmAndamento = false;
+let pagamentoConcluido = false;
+
+function mostrarPagamentoAprovado(id) {
+    pagamentoConcluido = true;
+    botoesMetodo.forEach((botao) => { botao.disabled = true; });
+    instrucaoPagamento.textContent = '';
+    estadoPagamento.textContent = 'Pagamento simulado aprovado.';
+    document.getElementById('novoPedido').hidden = false;
+
+    try {
+        if (sessionStorage.getItem("laricafePedidoEmPagamento") === String(id)) {
+            const referencia = JSON.parse(
+                sessionStorage.getItem("laricafeCarrinhoEmPagamento") || "null"
+            );
+
+            if (referencia?.idPedido === id) {
+                // O carrinho pode ter sido alterado em outra aba após o envio.
+                if (localStorage.getItem("laricafeCarrinho") === referencia.carrinhoSalvo) {
+                    localStorage.removeItem("laricafeCarrinho");
+                }
+                sessionStorage.removeItem("laricafeCarrinhoEmPagamento");
+            }
+
+            sessionStorage.removeItem("laricafePedidoEmPagamento");
+        }
+    } catch (erro) {
+        console.error("Não foi possível limpar a referência do pedido:", erro);
+    }
+}
+
+async function selecionarMetodo(metodo) {
+    if (!pedidoAtual || pagamentoEmAndamento || pagamentoConcluido || !Object.hasOwn(instrucoes, metodo)) {
         return;
     }
 
@@ -30,7 +61,49 @@ function selecionarMetodo(metodo) {
     });
 
     instrucaoPagamento.textContent = instrucoes[metodoSelecionado];
-    estadoPagamento.textContent = "Nenhum pagamento foi confirmado.";
+    pagamentoEmAndamento = true;
+    botoesMetodo.forEach((botao) => { botao.disabled = true; });
+    estadoPagamento.textContent = "Processando pagamento simulado...";
+
+    try {
+        await new Promise((resolver) => setTimeout(resolver, 5000));
+        const resposta = await fetch("../../backend/public/pagamento.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                id_pedido: pedidoAtual.id_pedido,
+                metodo,
+                resultado: "aprovado",
+            }),
+            signal: AbortSignal.timeout(15000),
+        });
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+            throw new Error(dados.erro || "Não foi possível confirmar o pagamento.");
+        }
+
+        if (dados.id_pedido !== pedidoAtual.id_pedido) {
+            throw new Error("O servidor retornou um pagamento inválido.");
+        }
+
+        if (dados.resultado === "recusado") {
+            estadoPagamento.textContent = "Pagamento recusado. Tente outro método.";
+        } else if (dados.resultado === "aprovado" && Number.isInteger(dados.id_pagamento)) {
+            mostrarPagamentoAprovado(pedidoAtual.id_pedido);
+        } else {
+            throw new Error("O servidor retornou um pagamento inválido.");
+        }
+    } catch (erro) {
+        estadoPagamento.textContent = erro.name === "TimeoutError" || erro instanceof TypeError
+            ? "Não foi possível confirmar a resposta. Tente novamente."
+            : erro.message;
+    } finally {
+        pagamentoEmAndamento = false;
+        if (!pagamentoConcluido) {
+            botoesMetodo.forEach((botao) => { botao.disabled = false; });
+        }
+    }
 }
 
 botoesMetodo.forEach((botao) => {
@@ -92,7 +165,7 @@ async function carregarPedido() {
             const chave = "laricafePedidoEmPagamento";
             const existente = sessionStorage.getItem(chave);
 
-            if (existente === null || existente === String(pedido.id_pedido)) {
+            if (!pedido.pago && (existente === null || existente === String(pedido.id_pedido))) {
                 sessionStorage.setItem(chave, String(pedido.id_pedido));
             }
         } catch (erro) {
@@ -110,6 +183,9 @@ async function carregarPedido() {
 
         mensagemCarregamento.hidden = true;
         painelPagamento.hidden = false;
+        if (pedido.pago === true) {
+            mostrarPagamentoAprovado(pedido.id_pedido);
+        }
     } catch (erro) {
         console.error("Falha ao carregar pagamento:", erro);
 
