@@ -21,13 +21,49 @@ const instrucoes = {
 let operacaoEmAndamento = false;
 let pedidoEncerrado = false;
 
+const relogioPagamento = document.getElementById("relogioPagamento");
+const tempoPagamento = document.getElementById("tempoPagamento");
+let intervaloRelogio;
+let prazoEsgotado = false;
+
+function iniciarRelogio(segundosRestantes) {
+    clearInterval(intervaloRelogio);
+    const fim = Date.now() + segundosRestantes * 1000;
+    relogioPagamento.hidden = false;
+
+    function atualizarRelogio() {
+        const restante = Math.max(0, Math.ceil((fim - Date.now()) / 1000));
+        const minutos = String(Math.floor(restante / 60)).padStart(2, "0");
+        const segundos = String(restante % 60).padStart(2, "0");
+
+        prazoEsgotado = restante === 0;
+        tempoPagamento.textContent = minutos + ":" + segundos;
+        relogioPagamento.classList.toggle("relogio-urgente", restante <= 60);
+
+        if (prazoEsgotado) {
+            atualizarControles();
+
+            if (!operacaoEmAndamento) {
+                clearInterval(intervaloRelogio);
+                carregarPedido();
+            }
+        }
+
+    } // fim de atualizarRelogio
+
+    intervaloRelogio = setInterval(atualizarRelogio, 250);
+    atualizarRelogio();
+} // fim de iniciarRelogio
+
 function atualizarControles() {
-    const bloquear = operacaoEmAndamento || pedidoEncerrado;
+    const bloquear = operacaoEmAndamento || pedidoEncerrado || prazoEsgotado;
     botoesMetodo.forEach((botao) => { botao.disabled = bloquear; });
     botaoCancelar.disabled = bloquear;
 }
 
 function mostrarPedidoEncerrado(id, mensagem) {
+    clearInterval(intervaloRelogio);
+    relogioPagamento.hidden = true;
     pedidoEncerrado = true;
     atualizarControles();
     document.getElementById("opcoesPagamento").hidden = true;
@@ -265,8 +301,11 @@ async function carregarPedido() {
             mostrarPedidoEncerrado(pedido.id_pedido, "Pagamento simulado aprovado.");
         } else if (pedido.cancelado === true) {
             mostrarPedidoCancelado(pedido.id_pedido, pedido.motivo_cancelamento);
+        } else if (pedido.segundos_restantes === 0) {
+            mostrarPedidoEncerrado(pedido.id_pedido, "O prazo de pagamento expirou.");
         } else {
             document.getElementById("avisoRetorno").hidden = false;
+            iniciarRelogio(pedido.segundos_restantes);
         }
     } catch (erro) {
         console.error("Falha ao carregar pagamento:", erro);

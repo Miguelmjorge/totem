@@ -6,7 +6,7 @@
     <title>Início - LariCafé</title>
     <link rel="stylesheet" href="css/menu.css">
 </head>
-<body class="pagina-inicial">
+<body class="pagina-inicial tem-carrinho-flutuante">
 
     <header class="header-inicial">
         <h1>Bem-vindo à LariCafé</h1>
@@ -18,10 +18,10 @@
 
     <h2>O café mais gostoso da Praia Grande</h2>
 
-    <p>Conheça nossas opções de cafés especiais,sucos, salgados, bolos, pães e tudo de bom que temos para você!</p>
+    <p>Conheça nossas opções de cafés especiais, sucos, salgados, bolos, pães e tudo de bom que temos para você!</p>
 
     <a href="pages/menu.html" class="btn-iniciar" id="btnIniciar">
-        TOQUE AQUI PARA INICIAR
+        Começar pedido <span aria-hidden="true">→</span>
     </a>
 
     <div class="animacao-graos" id="animacaoGraos">
@@ -41,10 +41,20 @@
         <p>&copy; 2026 LariCafé. Todos os direitos reservados.</p>
     </footer>
 
+    <a class="carrinho-flutuante" href="pages/carrinho.html">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.4 11h11.2l2.1-8H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="18" cy="19" r="1.3"/></svg>
+      <span>Meu pedido</span>
+      <span class="carrinho-contador" aria-hidden="true" hidden></span>
+    </a>
+<script src="js/carrinho-flutuante.js" defer></script>
 <script>
     const botao = document.getElementById("btnIniciar");
 
+    window.addEventListener("pageshow", () => document.body.classList.remove("animando"));
+
     botao.addEventListener("click", function(event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         event.preventDefault();
 
         document.body.classList.add("animando");

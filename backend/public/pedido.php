@@ -60,6 +60,7 @@ try {
 
     $consulta = $pdo->prepare(
         'SELECT p.id_pedido, p.vl_total,
+        GREATEST(0, TIMESTAMPDIFF(SECOND, NOW(), p.dt_pedido + INTERVAL 5 MINUTE)) AS segundos_restantes,
                 EXISTS (SELECT 1 FROM pagamentos WHERE id_pedido = p.id_pedido) AS pago,
                 c.motivo AS motivo_cancelamento
          FROM pedidos AS p
@@ -80,6 +81,7 @@ try {
         'pedido' => [
             'id_pedido' => (int) $pedido['id_pedido'],
             'valor_total' => (string) $pedido['vl_total'],
+            'segundos_restantes' => (int) $pedido['segundos_restantes'],
             'pago' => (bool) $pedido['pago'],
             'cancelado' => $pedido['motivo_cancelamento'] !== null,
             'motivo_cancelamento' => $pedido['motivo_cancelamento'],

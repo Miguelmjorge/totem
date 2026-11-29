@@ -26,11 +26,11 @@
         <span class="aviso-icone" aria-hidden="true">✓</span>
 
         <div>
-          <strong>Continue seu pedido quando quiser!</strong>
+          <strong>Prazo de pagamento: 5 minutos</strong>
 
           <p>
             Voltar não cancela seu pedido.
-            Você poderá continuar o pagamento.
+            Você poderá continuar o pagamento até cinco minutos após criar o pedido.
           </p>
 
           <a href="menu.html">Ver opções do cardápio →</a>
@@ -46,8 +46,16 @@
       </p>
 
       <section id="painelPagamento" class="painel" hidden>
-        <h3 id="numeroPedido"></h3>
-        <p id="totalPedido"></p>
+        <div class="resumo-pagamento">
+          <div>
+            <h3 id="numeroPedido"></h3>
+            <p id="totalPedido"></p>
+          </div>
+          <div id="relogioPagamento" class="relogio-pagamento" hidden>
+            <span id="rotuloRelogio">Tempo para pagar</span>
+            <strong id="tempoPagamento" role="timer" aria-labelledby="rotuloRelogio"></strong>
+          </div>
+        </div>
 
         <div id="opcoesPagamento">
           <p>Escolha a forma de pagamento:</p>
