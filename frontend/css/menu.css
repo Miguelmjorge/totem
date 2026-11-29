@@ -35,7 +35,11 @@ header nav {
   display: flex;
   gap: 1.5rem;
 }
-
+header nav ul{
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
 header nav a {
   color: #fffdf8;
   text-decoration: none;
