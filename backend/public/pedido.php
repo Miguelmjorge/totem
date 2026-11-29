@@ -59,7 +59,8 @@ try {
     $pdo = conectarBanco();
 
     $consulta = $pdo->prepare(
-        'SELECT id_pedido, vl_total
+        'SELECT id_pedido, vl_total,
+                EXISTS (SELECT 1 FROM pagamentos WHERE pagamentos.id_pedido = pedidos.id_pedido) AS pago
          FROM pedidos
          WHERE id_pedido = ?'
     );
@@ -77,6 +78,7 @@ try {
         'pedido' => [
             'id_pedido' => (int) $pedido['id_pedido'],
             'valor_total' => (string) $pedido['vl_total'],
+            'pago' => (bool) $pedido['pago'],
         ],
     ]);
 } catch (Throwable $erro) {
