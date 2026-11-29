@@ -31,6 +31,36 @@ header h1 {
   font-size: 1.8rem;
 }
 
+header.header-cardapio {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.voltar-inicio {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .35rem .8rem;
+  border: 1px solid #fffdf85e;
+  border-radius: 999px;
+  color: #fffdf8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.voltar-inicio:hover {
+  background: #fffdf81a;
+}
+
+.voltar-inicio:focus-visible {
+  outline: 2px solid #fffdf8;
+  outline-offset: 3px;
+}
+
 header nav {
   display: flex;
   gap: 1.5rem;
