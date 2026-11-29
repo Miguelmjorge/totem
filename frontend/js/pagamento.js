@@ -5,6 +5,9 @@ const totalPedido = document.getElementById("totalPedido");
 const instrucaoPagamento = document.getElementById("instrucaoPagamento");
 const estadoPagamento = document.getElementById("estadoPagamento");
 const botoesMetodo = document.querySelectorAll("[data-metodo]");
+const botaoCancelar = document.getElementById("cancelarPedido");
+const confirmacaoCancelamento = document.getElementById("confirmacaoCancelamento");
+const novoPedido = document.getElementById("novoPedido");
 
 let pedidoAtual = null;
 let metodoSelecionado = null;
@@ -15,39 +18,146 @@ const instrucoes = {
     pix: "Escaneie o QR Code exibido na maquininha.",
 };
 
-let pagamentoEmAndamento = false;
-let pagamentoConcluido = false;
+let operacaoEmAndamento = false;
+let pedidoEncerrado = false;
 
-function mostrarPagamentoAprovado(id) {
-    pagamentoConcluido = true;
-    botoesMetodo.forEach((botao) => { botao.disabled = true; });
-    instrucaoPagamento.textContent = '';
-    estadoPagamento.textContent = 'Pagamento simulado aprovado.';
-    document.getElementById('novoPedido').hidden = false;
+const relogioPagamento = document.getElementById("relogioPagamento");
+const tempoPagamento = document.getElementById("tempoPagamento");
+let intervaloRelogio;
+let prazoEsgotado = false;
+
+function iniciarRelogio(segundosRestantes) {
+    clearInterval(intervaloRelogio);
+    const fim = Date.now() + segundosRestantes * 1000;
+    relogioPagamento.hidden = false;
+
+    function atualizarRelogio() {
+        const restante = Math.max(0, Math.ceil((fim - Date.now()) / 1000));
+        const minutos = String(Math.floor(restante / 60)).padStart(2, "0");
+        const segundos = String(restante % 60).padStart(2, "0");
+
+        prazoEsgotado = restante === 0;
+        tempoPagamento.textContent = minutos + ":" + segundos;
+        relogioPagamento.classList.toggle("relogio-urgente", restante <= 60);
+
+        if (prazoEsgotado) {
+            atualizarControles();
+
+            if (!operacaoEmAndamento) {
+                clearInterval(intervaloRelogio);
+                carregarPedido();
+            }
+        }
+
+    } // fim de atualizarRelogio
+
+    intervaloRelogio = setInterval(atualizarRelogio, 250);
+    atualizarRelogio();
+} // fim de iniciarRelogio
+
+function atualizarControles() {
+    const bloquear = operacaoEmAndamento || pedidoEncerrado || prazoEsgotado;
+    botoesMetodo.forEach((botao) => { botao.disabled = bloquear; });
+    botaoCancelar.disabled = bloquear;
+}
+
+function mostrarPedidoEncerrado(id, mensagem) {
+    clearInterval(intervaloRelogio);
+    relogioPagamento.hidden = true;
+    pedidoEncerrado = true;
+    atualizarControles();
+    document.getElementById("opcoesPagamento").hidden = true;
+    document.getElementById("avisoRetorno").hidden = true;
+    botaoCancelar.hidden = true;
+    instrucaoPagamento.textContent = "";
+    estadoPagamento.textContent = mensagem;
+    novoPedido.hidden = false;
 
     try {
         if (sessionStorage.getItem("laricafePedidoEmPagamento") === String(id)) {
-            const referencia = JSON.parse(
-                sessionStorage.getItem("laricafeCarrinhoEmPagamento") || "null"
-            );
+            const carrinhoEmPagamento = sessionStorage.getItem("laricafeCarrinhoEmPagamento");
+            sessionStorage.removeItem("laricafePedidoEmPagamento");
+            sessionStorage.removeItem("laricafeCarrinhoEmPagamento");
+
+            const referencia = JSON.parse(carrinhoEmPagamento || "null");
 
             if (referencia?.idPedido === id) {
                 // O carrinho pode ter sido alterado em outra aba após o envio.
                 if (localStorage.getItem("laricafeCarrinho") === referencia.carrinhoSalvo) {
                     localStorage.removeItem("laricafeCarrinho");
                 }
-                sessionStorage.removeItem("laricafeCarrinhoEmPagamento");
             }
-
-            sessionStorage.removeItem("laricafePedidoEmPagamento");
         }
     } catch (erro) {
         console.error("Não foi possível limpar a referência do pedido:", erro);
     }
 }
 
+function mostrarPedidoCancelado(id, motivo) {
+    const mensagem = motivo === "expirado"
+        ? "O prazo de pagamento expirou. Pedido cancelado."
+        : "Pedido cancelado.";
+    mostrarPedidoEncerrado(id, mensagem);
+}
+
+async function cancelarPedido() {
+    if (!pedidoAtual || operacaoEmAndamento || pedidoEncerrado) {
+        return;
+    }
+
+    const id = pedidoAtual.id_pedido;
+    operacaoEmAndamento = true;
+    atualizarControles();
+    instrucaoPagamento.textContent = "";
+    estadoPagamento.textContent = "Cancelando pedido...";
+
+    try {
+        const resposta = await fetch("../../backend/public/cancelamento.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id_pedido: id }),
+            signal: AbortSignal.timeout(15000),
+        });
+        const dados = await resposta.json();
+
+        if (resposta.status === 409) {
+            estadoPagamento.textContent = dados.erro || "O pedido mudou de situação.";
+            await carregarPedido();
+            return;
+        }
+
+        if (!resposta.ok || dados.id_pedido !== id || dados.cancelado !== true) {
+            throw new Error(dados.erro || "Não foi possível confirmar o cancelamento.");
+        }
+
+        mostrarPedidoCancelado(id, dados.motivo_cancelamento);
+        novoPedido.focus();
+    } catch (erro) {
+        estadoPagamento.textContent = erro.name === "TimeoutError" || erro instanceof TypeError
+            ? "Não foi possível confirmar o cancelamento. Tente novamente."
+            : erro.message;
+    } finally {
+        operacaoEmAndamento = false;
+        atualizarControles();
+    }
+}
+
+botaoCancelar.addEventListener("click", () => {
+    if (!pedidoAtual || operacaoEmAndamento || pedidoEncerrado) {
+        return;
+    }
+    confirmacaoCancelamento.returnValue = "manter";
+    confirmacaoCancelamento.showModal();
+});
+
+confirmacaoCancelamento.addEventListener("close", () => {
+    if (confirmacaoCancelamento.returnValue === "cancelar") {
+        cancelarPedido();
+    }
+});
+
 async function selecionarMetodo(metodo) {
-    if (!pedidoAtual || pagamentoEmAndamento || pagamentoConcluido || !Object.hasOwn(instrucoes, metodo)) {
+    if (!pedidoAtual || operacaoEmAndamento || pedidoEncerrado || !Object.hasOwn(instrucoes, metodo)) {
         return;
     }
 
@@ -61,8 +171,8 @@ async function selecionarMetodo(metodo) {
     });
 
     instrucaoPagamento.textContent = instrucoes[metodoSelecionado];
-    pagamentoEmAndamento = true;
-    botoesMetodo.forEach((botao) => { botao.disabled = true; });
+    operacaoEmAndamento = true;
+    atualizarControles();
     estadoPagamento.textContent = "Processando pagamento simulado...";
 
     try {
@@ -79,6 +189,12 @@ async function selecionarMetodo(metodo) {
         });
         const dados = await resposta.json();
 
+        if (resposta.status === 409) {
+            estadoPagamento.textContent = dados.erro || "O pedido mudou de situação.";
+            await carregarPedido();
+            return;
+        }
+
         if (!resposta.ok) {
             throw new Error(dados.erro || "Não foi possível confirmar o pagamento.");
         }
@@ -90,7 +206,7 @@ async function selecionarMetodo(metodo) {
         if (dados.resultado === "recusado") {
             estadoPagamento.textContent = "Pagamento recusado. Tente outro método.";
         } else if (dados.resultado === "aprovado" && Number.isInteger(dados.id_pagamento)) {
-            mostrarPagamentoAprovado(pedidoAtual.id_pedido);
+            mostrarPedidoEncerrado(pedidoAtual.id_pedido, "Pagamento simulado aprovado.");
         } else {
             throw new Error("O servidor retornou um pagamento inválido.");
         }
@@ -99,10 +215,8 @@ async function selecionarMetodo(metodo) {
             ? "Não foi possível confirmar a resposta. Tente novamente."
             : erro.message;
     } finally {
-        pagamentoEmAndamento = false;
-        if (!pagamentoConcluido) {
-            botoesMetodo.forEach((botao) => { botao.disabled = false; });
-        }
+        operacaoEmAndamento = false;
+        atualizarControles();
     }
 }
 
@@ -165,7 +279,7 @@ async function carregarPedido() {
             const chave = "laricafePedidoEmPagamento";
             const existente = sessionStorage.getItem(chave);
 
-            if (!pedido.pago && (existente === null || existente === String(pedido.id_pedido))) {
+            if (!pedido.pago && !pedido.cancelado && (existente === null || existente === String(pedido.id_pedido))) {
                 sessionStorage.setItem(chave, String(pedido.id_pedido));
             }
         } catch (erro) {
@@ -184,7 +298,14 @@ async function carregarPedido() {
         mensagemCarregamento.hidden = true;
         painelPagamento.hidden = false;
         if (pedido.pago === true) {
-            mostrarPagamentoAprovado(pedido.id_pedido);
+            mostrarPedidoEncerrado(pedido.id_pedido, "Pagamento simulado aprovado.");
+        } else if (pedido.cancelado === true) {
+            mostrarPedidoCancelado(pedido.id_pedido, pedido.motivo_cancelamento);
+        } else if (pedido.segundos_restantes === 0) {
+            mostrarPedidoEncerrado(pedido.id_pedido, "O prazo de pagamento expirou.");
+        } else {
+            document.getElementById("avisoRetorno").hidden = false;
+            iniciarRelogio(pedido.segundos_restantes);
         }
     } catch (erro) {
         console.error("Falha ao carregar pagamento:", erro);

@@ -22,15 +22,15 @@
 
       <h2>Pagamento</h2>
 
-      <aside class="aviso-retorno" aria-label="Informações sobre o pedido">
+      <aside id="avisoRetorno" class="aviso-retorno" aria-label="Informações sobre o pedido" hidden>
         <span class="aviso-icone" aria-hidden="true">✓</span>
 
         <div>
-          <strong>Continue seu pedido quando quiser!</strong>
+          <strong>Prazo de pagamento: 5 minutos</strong>
 
           <p>
             Voltar não cancela seu pedido.
-            Você poderá continuar o pagamento.
+            Você poderá continuar o pagamento até cinco minutos após criar o pedido.
           </p>
 
           <a href="menu.html">Ver opções do cardápio →</a>
@@ -46,31 +46,54 @@
       </p>
 
       <section id="painelPagamento" class="painel" hidden>
-        <h3 id="numeroPedido"></h3>
-        <p id="totalPedido"></p>
+        <div class="resumo-pagamento">
+          <div>
+            <h3 id="numeroPedido"></h3>
+            <p id="totalPedido"></p>
+          </div>
+          <div id="relogioPagamento" class="relogio-pagamento" hidden>
+            <span id="rotuloRelogio">Tempo para pagar</span>
+            <strong id="tempoPagamento" role="timer" aria-labelledby="rotuloRelogio"></strong>
+          </div>
+        </div>
 
-        <p>Escolha a forma de pagamento:</p>
+        <div id="opcoesPagamento">
+          <p>Escolha a forma de pagamento:</p>
 
-        <div class="metodos" role="group" aria-label="Forma de pagamento">
-          <button type="button" data-metodo="credito" aria-pressed="false">
-            Cartão de crédito
-          </button>
+          <div class="metodos" role="group" aria-label="Forma de pagamento">
+            <button type="button" data-metodo="credito" aria-pressed="false">
+              Cartão de crédito
+            </button>
 
-          <button type="button" data-metodo="debito" aria-pressed="false">
-            Cartão de débito
-          </button>
+            <button type="button" data-metodo="debito" aria-pressed="false">
+              Cartão de débito
+            </button>
 
-          <button type="button" data-metodo="pix" aria-pressed="false">
-            Pix
-          </button>
+            <button type="button" data-metodo="pix" aria-pressed="false">
+              Pix
+            </button>
+          </div>
         </div>
 
         <div aria-live="polite" aria-atomic="true">
           <p id="instrucaoPagamento">Selecione uma das opções acima.</p>
           <p id="estadoPagamento"></p>
-                <a id="novoPedido" class="voltar-pedido" href="menu.html" hidden>Novo pedido</a>
         </div>
+        <button id="cancelarPedido" type="button" class="voltar-pedido acao-cancelar">
+          Cancelar pedido
+        </button>
+        <a id="novoPedido" class="voltar-pedido" href="menu.html" hidden>Novo pedido</a>
       </section>
+
+      <dialog id="confirmacaoCancelamento" class="dialogo-cancelamento"
+              aria-labelledby="tituloCancelamento" aria-describedby="textoCancelamento">
+        <h3 id="tituloCancelamento">Cancelar este pedido?</h3>
+        <p id="textoCancelamento">Você poderá iniciar um novo pedido depois de cancelar.</p>
+        <form method="dialog" class="acoes-cancelamento">
+          <button class="voltar-pedido" value="manter" autofocus>Manter pedido</button>
+          <button class="voltar-pedido acao-cancelar" value="cancelar">Cancelar pedido</button>
+        </form>
+      </dialog>
     </main>
 
     <script src="../js/pagamento.js" defer></script>

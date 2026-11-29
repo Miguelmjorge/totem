@@ -24,6 +24,7 @@ try {
     require_once __DIR__ . '/../src/simulacao_pagamento.php';
     require_once __DIR__ . '/../src/validacao_pagamento.php';
     require_once __DIR__ . '/../src/conexao.php';
+    require_once __DIR__ . '/../src/operacoes_pedido.php';
 
     $config = require __DIR__ . '/../config.local.php';
     try {
@@ -41,58 +42,27 @@ try {
     $id = $dados['id_pedido'];
     $pdo = conectarBanco();
 
-    $pedido = $pdo->prepare(
-        'SELECT 1 FROM pedidos WHERE id_pedido = ?
-         AND EXISTS (SELECT 1 FROM itens WHERE itens.id_pedido = pedidos.id_pedido)'
-    );
-    $pedido->execute([$id]);
-    if (!$pedido->fetchColumn()) {
-        responderPagamento(404, ['erro' => 'Pedido com itens não encontrado.']);
-    }
-
-    $pagamento = $pdo->prepare(
-        'SELECT id_pagamento FROM pagamentos WHERE id_pedido = ?'
-    );
-    $pagamento->execute([$id]);
-    $idPagamento = $pagamento->fetchColumn();
-
-    if ($idPagamento === false && $dados['resultado'] === 'recusado') {
-        responderPagamento(200, ['id_pedido' => $id, 'resultado' => 'recusado']);
-    }
-
-    if ($idPagamento === false) {
-        // Códigos adotados para a demonstração.
-        $metodos = ['credito' => 1, 'debito' => 2, 'pix' => 3];
-        $inserir = $pdo->prepare(
-            'INSERT INTO pagamentos (metodo, valor, dt_pagamento, id_pedido)
-             SELECT ?, vl_total, NOW(), id_pedido FROM pedidos WHERE id_pedido = ?'
-        );
-
-        try {
-            $inserir->execute([$metodos[$dados['metodo']], $id]);
-            if ($inserir->rowCount() !== 1) {
-                responderPagamento(404, ['erro' => 'Pedido não encontrado.']);
-            }
-            $idPagamento = $pdo->lastInsertId();
-        } catch (PDOException $erro) {
-            if ((int) ($erro->errorInfo[1] ?? 0) !== 1062) {
-                throw $erro;
-            }
-
-            // Outra requisição já registrou o pagamento deste pedido.
-            $pagamento->execute([$id]);
-            $idPagamento = $pagamento->fetchColumn();
-            if ($idPagamento === false) {
-                throw $erro;
-            }
+    $pdo->beginTransaction();
+    try {
+        $idPagamento = registrarPagamentoSimulado($pdo, $dados);
+        $pdo->commit();
+    } finally {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
         }
+    }
+
+    if ($idPagamento === null) {
+        responderPagamento(200, ['id_pedido' => $id, 'resultado' => 'recusado']);
     }
 
     responderPagamento(200, [
         'id_pedido' => $id,
-        'id_pagamento' => (int) $idPagamento,
+        'id_pagamento' => $idPagamento,
         'resultado' => 'aprovado',
     ]);
+} catch (OperacaoPedidoInvalida $erro) {
+    responderPagamento($erro->getCode(), ['erro' => $erro->getMessage()]);
 } catch (JsonException | InvalidArgumentException $erro) {
     responderPagamento(400, ['erro' => $erro instanceof JsonException
         ? 'Envie um JSON válido.'
