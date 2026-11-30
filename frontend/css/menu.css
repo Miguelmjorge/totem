@@ -5,6 +5,23 @@
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
+.sidebar {
+    min-height: 100vh;
+    height: 100%;
+    align-self: stretch;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+    align-items: stretch;
+}
+
+.sidebar {
+    width: 220px;
+    min-height: 100vh;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -19,6 +36,14 @@ header {
   background-color: #53392c;
   color: #fffdf8;
   padding: 1rem 2rem;
+
+    width: 100%;
+    min-height: 100px;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+
 }
 
 .header-inicial {
@@ -37,6 +62,41 @@ header.cabecalho-navegacao {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-container img {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logo-container h1 {
+    margin: 0;
+    color: white;
+}
+
+.pagina-cardapio {
+  --altura-cabecalho: clamp(7rem, 13vh, 9rem);
+}
+
+.pagina-cardapio > header {
+  min-height: var(--altura-cabecalho);
+  padding: .75rem clamp(1rem, 3vw, 3rem);
+}
+
+.pagina-cardapio .logo-container img {
+  width: clamp(3.5rem, 8vw, 6rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #fffdf8;
 }
 
 .link-voltar {
@@ -100,8 +160,6 @@ header nav a:hover {
   border-radius: 12px;
   border: 1px solid #ded6c8;
   box-shadow: 0 2px 8px rgba(43, 29, 22, 0.08);
-  position: sticky;
-  top: 60px;
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
@@ -246,6 +304,23 @@ footer {
 }
 
 /* Ajustes para telas médias */
+@media (min-width: 601px) {
+  .lateral-cardapio {
+    position: sticky;
+    top: 1rem;
+    height: max(10rem, calc(100dvh - var(--altura-cabecalho) - 4rem));
+    padding-bottom: clamp(1.5rem, 5dvh, 3rem);
+    display: flex;
+    align-items: center;
+  }
+
+  .barra-categorias {
+    max-height: 100%;
+    padding: 1.35rem;
+    overflow-y: auto;
+  }
+}
+
 @media (max-width: 850px) {
   .layout-cardapio {
     gap: 1rem;
@@ -276,6 +351,10 @@ footer {
 
   .layout-cardapio {
     flex-direction: column;
+  }
+
+  .lateral-cardapio {
+    width: 100%;
   }
 
   .barra-categorias {

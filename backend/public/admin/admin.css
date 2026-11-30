@@ -17,7 +17,7 @@ header {
     color: #fbfcf5;
     background: #21382d;
 }
-header strong, h1, h2 { font-family: Georgia, serif; }
+header strong, h1, h2 { font-family: Arial, serif; }
 header strong { font-size: 1.65rem; letter-spacing: -.04em; }
 header span { border-left: 1px solid #779184; padding-left: 1rem; color: #e0eadf; }
 header form { margin-left: auto; }

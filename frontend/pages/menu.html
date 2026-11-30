@@ -7,15 +7,19 @@
     <link rel="stylesheet" href="../css/menu.css" />
   </head>
 
-  <body class="tem-carrinho-flutuante">
+  <body class="tem-carrinho-flutuante pagina-cardapio">
     <header class="cabecalho-navegacao">
-      <h1>LariCafé</h1>
+      <h1 class="logo-container">
+        <img src="../img/LariCafé (1).svg" alt="" />
+        LariCafé
+      </h1>
       <a class="link-voltar" href="../inicial.html">
         <span aria-hidden="true">←</span> Início
       </a>
     </header>
     <div class="layout-cardapio">
-      <div class="barra-categorias">
+      <aside class="lateral-cardapio">
+      <nav class="barra-categorias" aria-label="Categorias do cardápio">
         <a href="#salgados" class="btn-categoria">Salgados</a>
         <a href="#paes" class="btn-categoria">Pães e Omeletes</a>
         <a href="#doces" class="btn-categoria">Bolos e Doces</a>
@@ -24,7 +28,8 @@
         <a href="#sucos" class="btn-categoria">Sucos</a>
         <a href="#refrigerantes" class="btn-categoria">Refrigerantes</a>
         <a href="#combos" class="btn-categoria">Combos</a>
-      </div>
+      </nav>
+      </aside>
 
       <main id="cardapio"></main>
     </div>
