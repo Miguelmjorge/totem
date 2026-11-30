@@ -107,4 +107,62 @@ VALUES
 (46, 'Cookie de Chocolate',
  'Cookie amanteigado com gotas de chocolate.',
  7.00, 1, 50, '', 6);
+
+
+-- 1. Coca-Cola Original
+(53, 'Coca-Cola Original 350ml',
+ 'Refrigerante de cola tradicional, lata de 350ml.',
+ 6.50, 1, 50,
+ 'https://bistek.vtexassets.com/arquivos/ids/219476-800-800?aspect=true&height=800&v=639172081187470000&width=800',
+ 3),
+
+-- 2. Coca-Cola Sem Açúcar
+(54, 'Coca-Cola Zero Açúcar 350ml',
+ 'O sabor clássico da Coca-Cola sem açúcar, lata de 350ml.',
+ 6.50, 1, 50,
+ 'https://img.megaboxatacado.com.br/produto/1000X1000/201894_42937.jpg',
+ 3),
+
+-- 3. Guaraná Antarctica
+(55, 'Guaraná Antarctica 350ml',
+ 'Refrigerante de guaraná, lata de 350ml.',
+ 6.50, 1, 50,
+ 'https://hortifrutibr.vtexassets.com/arquivos/ids/170802/Refrigerante-Guarana-Antarctica-350ml.jpg?v=638671094703800000',
+ 3),
+
+-- 4. Sprite
+(56, 'Sprite Original 350ml',
+ 'Refrigerante de limão e lima, lata de 350ml.',
+ 6.50, 1, 50,
+ 'https://lojasrede.vtexassets.com/arquivos/ids/351668/798734-1-Refrigerante-Sprite-Lata-350ml.jpg?v=638301417399000000',
+ 3),
+
+-- 5. Fanta Laranja
+(57, 'Fanta Laranja 350ml',
+ 'Refrigerante sabor laranja, lata de 350ml.',
+ 6.50, 1, 50,
+ 'https://cdn1.staticpanvel.com.br/produtos/15/585970-15.jpg',
+ 3),
+
+-- 6. Fanta Uva
+(58, 'Fanta Uva 350ml',
+ 'Refrigerante sabor uva, lata de 350ml.',
+ 6.50, 1, 50,
+ 'https://zonasul.vtexassets.com/arquivos/ids/4042349/VF4qT-qqCUAAAAAAAAijPw.jpg?v=638804554940370000',
+ 3),
+
+-- 7. Pepsi
+(59, 'Pepsi Original 350ml',
+ 'Refrigerante de cola Pepsi, lata de 350ml.',
+ 6.50, 1, 50,
+ 'https://santaluzia.vtexassets.com/arquivos/ids/995536/558087.jpg?v=638399002125300000',
+ 3),
+
+-- 8. Schweppes Citrus
+(60, 'Schweppes Citrus 350ml',
+ 'Refrigerante cítrico levemente amargo, lata de 350ml.',
+ 7.50, 1, 50,
+ 'https://carrefourbrfood.vtexassets.com/arquivos/ids/18902133/refrigerante-schweppes-citrus-350ml-1.jpg?v=637590193497100000',
+ 3);
+
 COMMIT;
