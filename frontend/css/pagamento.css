@@ -151,3 +151,8 @@ button:disabled { opacity: .65; cursor: default; }
 
 .aviso-retorno p { margin: .25rem 0; }
 .aviso-retorno a { display: inline-block; color: #435238; font-weight: 700; text-underline-offset: .2em; }
+footer{
+  align-items: center;
+  text-align: center;
+  margin-bottom: 2px;
+}
