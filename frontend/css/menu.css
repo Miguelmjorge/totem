@@ -92,7 +92,7 @@ header.cabecalho-navegacao {
 }
 
 .pagina-cardapio .logo-container img {
-  width: clamp(3.5rem, 8vw, 6rem);
+  width: clamp(3.5rem, 6vw, 6rem);
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
@@ -419,7 +419,6 @@ body.pagina-inicial main {
   color: #fffdf8;
   text-decoration: none;
   padding: 18px 35px;
-  border-radius: 12px;
   font-size: 18px;
   font-weight: bold;
   transition: 0.3s;
@@ -748,8 +747,12 @@ body.pagina-inicial main {
 .perguntas-chat summary { cursor: pointer; font-weight: 650; }
 .atalho-chat:focus-visible, #suporte :focus-visible { outline: 2px solid #53392c; outline-offset: 2px; }
 
+/* ==========================================================
+   TELA INICIAL — TOTEM VERTICAL
+   Alterações restritas a .pagina-inicial para não afetar
+   cardápio, carrinho, suporte/chat e outras páginas.
+   ========================================================== */
 
-/* Ajuste da tela inicial para o totem */
 body.pagina-inicial {
     min-height: 100vh;
     min-height: 100dvh;
@@ -757,56 +760,124 @@ body.pagina-inicial {
     flex-direction: column;
 }
 
-/* Cabeçalho da tela inicial */
+/* Cabeçalho */
 .pagina-inicial .header-inicial {
-    padding: clamp(12px, 1.5vh, 20px) 16px;
+    min-height: clamp(75px, 7dvh, 115px);
+    padding: 12px 20px;
 }
 
-/* Centraliza o conteúdo na altura disponível */
+.pagina-inicial .header-inicial h1 {
+    font-size: clamp(1.8rem, 3vw, 2.7rem);
+    text-align: center;
+}
+
+/* Usa a altura livre entre o cabeçalho e o rodapé */
 .pagina-inicial .tela-inicial {
     flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: clamp(8px, 1.5vh, 20px);
-    padding: clamp(12px, 2vh, 28px) 20px;
+    justify-content: space-evenly;
+    text-align: center;
+    gap: clamp(10px, 1.5dvh, 24px);
+    padding: clamp(12px, 2dvh, 32px) 20px;
 }
 
-/* Controla a altura da logo para não esticar a página */
+/* Logo maior, mantendo as proporções originais do SVG */
 .pagina-inicial .logo-inicial {
-    width: min(100vw, 650px);
+    display: block;
+    width: min(96vw, 960px);
     max-width: 100%;
-    height: clamp(200px, 40dvh, 550px);
+    height: clamp(220px, 55dvh, 900px);
+    min-height: 0;
+    flex-shrink: 1;
     object-fit: contain;
     margin: 0;
 }
 
-/* Ajusta o título */
+/* Textos maiores para leitura no totem */
 .pagina-inicial .tela-inicial h2 {
-    font-size: clamp(1.5rem, 3.4vw, 3rem);
-    line-height: 1.15;
-    max-width: 23ch;
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 4.5vw, 4.5rem);
+    line-height: 1.12;
+    max-width: 25ch;
     margin: 0;
 }
 
-/* Ajusta a descrição */
 .pagina-inicial .tela-inicial p {
-    font-size: clamp(0.95rem, 1.55vw, 1.15rem);
-    line-height: 1.4;
-    max-width: 48ch;
+    font-size: clamp(1.1rem, 2.3vw, 1.7rem);
+    line-height: 1.5;
+    max-width: 52ch;
     margin: 0;
 }
 
-/* Botão de iniciar pedido */
+/* Botão de toque largo, alto e retangular */
 .pagina-inicial .btn-iniciar {
-    padding: 0.8rem 1.5rem;
-    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: min(85vw, 460px);
+    max-width: 100%;
+    min-height: clamp(68px, 7dvh, 106px);
+    padding: 16px 25px;
+    border-radius: 12px;
+    background-color: #5d6b4c;
+    color: #fffdf8;
+    font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 18px #2b1d1633;
+    transition: background-color 0.3s;
     margin: 0;
 }
 
-/* Rodapé mais compacto */
+.pagina-inicial .btn-iniciar:hover {
+    background-color: #46533b;
+}
+
 .pagina-inicial footer {
-    padding: clamp(10px, 1.2vh, 16px);
+    padding: clamp(10px, 1.2dvh, 18px);
+}
+
+/* Evita excesso de altura em notebooks e janelas baixas */
+@media (max-height: 850px) {
+    .pagina-inicial .header-inicial {
+        min-height: 62px;
+        padding: 8px 16px;
+    }
+
+    .pagina-inicial .header-inicial h1 {
+        font-size: clamp(1.4rem, 2.5vw, 2rem);
+    }
+
+    .pagina-inicial .tela-inicial {
+        gap: clamp(6px, 1dvh, 12px);
+        padding: 10px 16px;
+    }
+
+    .pagina-inicial .logo-inicial {
+        height: clamp(120px, 30dvh, 280px);
+    }
+
+    .pagina-inicial .tela-inicial h2 {
+        font-size: clamp(1.5rem, 3.6vw, 2.4rem);
+    }
+
+    .pagina-inicial .tela-inicial p {
+        font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+        line-height: 1.4;
+    }
+
+    .pagina-inicial .btn-iniciar {
+        min-height: 55px;
+        width: min(85vw, 380px);
+        padding: 12px 20px;
+        font-size: clamp(1rem, 2vw, 1.25rem);
+    }
+
+    .pagina-inicial footer {
+        padding: 8px 12px;
+    }
 }
