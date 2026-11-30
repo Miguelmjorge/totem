@@ -101,7 +101,7 @@ header nav a:hover {
   border: 1px solid #ded6c8;
   box-shadow: 0 2px 8px rgba(43, 29, 22, 0.08);
   position: sticky;
-  top: 100px;
+  top: 60px;
   display: flex;
   flex-direction: column;
   gap: 0.7rem;

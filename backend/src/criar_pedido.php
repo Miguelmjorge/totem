@@ -50,11 +50,11 @@ function criarPedido(PDO $pdo, array $itens): array
 
             $buscarGrupos->execute([$item['id_produto']]);
 
-            if ((int) $buscarGrupos->fetchColumn() > 0) {
-                throw new DomainException(
-                    "O produto {$produto['nome']} exige o fluxo de personalizações, ainda não implementado."
-                );
-            }
+            // if ((int) $buscarGrupos->fetchColumn() > 0) {
+            //     throw new DomainException(
+            //         "O produto {$produto['nome']} exige o fluxo de personalizações, ainda não implementado."
+            //     );
+            // }
 
             $idProduto = (int) $produto['id_produto'];
 

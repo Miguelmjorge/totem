@@ -1,92 +1,171 @@
 <!doctype html>
 <html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cardápio - Laricafé</title>
+    <link rel="stylesheet" href="../css/menu.css" />
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cardápio - Laricafé</title>
-  <link rel="stylesheet" href="../css/menu.css" />
-</head>
-
-<body class="tem-carrinho-flutuante">
-  <header class="cabecalho-navegacao">
-    <h1>LariCafé</h1>
-    <a class="link-voltar" href="../inicial.html">
-      <span aria-hidden="true">←</span> Início
-    </a>
-  </header>
-  <div class="layout-cardapio">
-    <div class="barra-categorias">
-      <a href="#quentes" class="btn-categoria">Cafés Quentes</a>
-      <a href="#gelados" class="btn-categoria">Cafés Gelados</a>
-      <a href="#bebidas" class="btn-categoria">Outras Bebidas</a>
-      <a href="#paes" class="btn-categoria">Pães e Omeletes</a>
-      <a href="#salgados" class="btn-categoria">Salgados</a>
-      <a href="#doces" class="btn-categoria">Bolos e Doces</a>
-    </div>
-
-    <main id="cardapio"></main>
-  </div>
-
-  <button id="abrir-chat" class="atalho-chat" type="button" aria-haspopup="dialog" aria-controls="suporte">
-    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M20.5 11.5a8 8 0 0 1-8 8H5l1.3-3.8a8 8 0 1 1 14.2-4.2Z"/>
-      <path d="M9 11.5h.01m3.5 0h.01m3.5 0h.01" stroke-width="2.6"/>
-    </svg>
-    Ajuda
-  </button>
-
-  <dialog id="suporte" aria-labelledby="titulo-chat">
-    <div class="cabecalho-chat">
-      <h2 id="titulo-chat">Ajuda LariCafé</h2>
-      <form method="dialog"><button class="fechar-chat" aria-label="Fechar ajuda" autofocus>×</button></form>
-    </div>
-    <form id="formulario-chat" class="formulario-chat">
-      <label for="pergunta-chat">Pergunte sobre o cardápio ou diga o que quer pedir</label>
-      <div class="entrada-chat">
-        <input id="pergunta-chat" name="mensagem" maxlength="500" placeholder="Ex.: Quero dois espressos tradicionais" required />
-        <button id="enviar-chat" type="submit">Enviar</button>
+  <body class="tem-carrinho-flutuante">
+    <header class="cabecalho-navegacao">
+      <h1>LariCafé</h1>
+      <a class="link-voltar" href="../inicial.html">
+        <span aria-hidden="true">←</span> Início
+      </a>
+    </header>
+    <div class="layout-cardapio">
+      <div class="barra-categorias">
+        <a href="#quentes" class="btn-categoria">Cafés Quentes</a>
+        <a href="#gelados" class="btn-categoria">Cafés Gelados</a>
+        <a href="#bebidas" class="btn-categoria">Outras Bebidas</a>
+        <a href="#paes" class="btn-categoria">Pães e Omeletes</a>
+        <a href="#salgados" class="btn-categoria">Salgados</a>
+        <a href="#doces" class="btn-categoria">Bolos e Doces</a>
+        <a href="#combos" class="btn-categoria">Combos</a>
       </div>
-      <div class="acoes-chat">
-        <button id="alternar-teclado" type="button" aria-expanded="false" aria-controls="teclado-chat">Teclado na tela</button>
-        <button id="falar-chat" type="button" aria-pressed="false">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <rect x="9" y="3" width="6" height="12" rx="3"/>
-            <path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6"/>
-          </svg>
-          <span id="rotulo-fala">Falar</span>
+
+      <main id="cardapio"></main>
+    </div>
+
+    <button
+      id="abrir-chat"
+      class="atalho-chat"
+      type="button"
+      aria-haspopup="dialog"
+      aria-controls="suporte"
+    >
+      <svg
+        aria-hidden="true"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M20.5 11.5a8 8 0 0 1-8 8H5l1.3-3.8a8 8 0 1 1 14.2-4.2Z" />
+        <path d="M9 11.5h.01m3.5 0h.01m3.5 0h.01" stroke-width="2.6" />
+      </svg>
+      Ajuda
+    </button>
+
+    <dialog id="suporte" aria-labelledby="titulo-chat">
+      <div class="cabecalho-chat">
+        <h2 id="titulo-chat">Ajuda LariCafé</h2>
+        <form method="dialog">
+          <button class="fechar-chat" aria-label="Fechar ajuda" autofocus>
+            ×
+          </button>
+        </form>
+      </div>
+      <form id="formulario-chat" class="formulario-chat">
+        <label for="pergunta-chat"
+          >Pergunte sobre o cardápio ou diga o que quer pedir</label
+        >
+        <div class="entrada-chat">
+          <input
+            id="pergunta-chat"
+            name="mensagem"
+            maxlength="500"
+            placeholder="Ex.: Quero dois espressos tradicionais"
+            required
+          />
+          <button id="enviar-chat" type="submit">Enviar</button>
+        </div>
+        <div class="acoes-chat">
+          <button
+            id="alternar-teclado"
+            type="button"
+            aria-expanded="false"
+            aria-controls="teclado-chat"
+          >
+            Teclado na tela
+          </button>
+          <button id="falar-chat" type="button" aria-pressed="false">
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            >
+              <rect x="9" y="3" width="6" height="12" rx="3" />
+              <path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6" />
+            </svg>
+            <span id="rotulo-fala">Falar</span>
+          </button>
+        </div>
+        <div
+          id="teclado-chat"
+          hidden
+          role="group"
+          aria-label="Teclado virtual"
+        ></div>
+      </form>
+      <p id="estado-voz" role="status"></p>
+      <p id="resposta-chat" role="status"></p>
+      <div id="sugestao-chat" hidden>
+        <ul id="itens-chat" aria-label="Itens sugeridos"></ul>
+        <button id="confirmar-chat" type="button">
+          Adicionar seleção ao carrinho
         </button>
       </div>
-      <div id="teclado-chat" hidden role="group" aria-label="Teclado virtual"></div>
-    </form>
-    <p id="estado-voz" role="status"></p>
-    <p id="resposta-chat" role="status"></p>
-    <div id="sugestao-chat" hidden>
-      <ul id="itens-chat" aria-label="Itens sugeridos"></ul>
-      <button id="confirmar-chat" type="button">Adicionar seleção ao carrinho</button>
-    </div>
 
-    <details class="perguntas-chat">
-      <summary>Perguntas rápidas</summary>
-      <div>
-        <button type="button" data-resposta="Adicione os produtos no cardápio e abra Meu pedido para conferir e avançar.">Como faço um pedido?</button>
-        <button type="button" data-resposta="Na tela de pagamento, clique em Cancelar pedido enquanto ele estiver pendente.">Como cancelo meu pedido?</button>
-        <button type="button" data-resposta="Você tem 5 minutos desde a criação do pedido. Se o prazo acabar, inicie um novo pedido.">Qual é o prazo para pagar?</button>
-      </div>
-      <p id="resposta-suporte" role="status"></p>
-    </details>
-  </dialog>
+      <details class="perguntas-chat">
+        <summary>Perguntas rápidas</summary>
+        <div>
+          <button
+            type="button"
+            data-resposta="Adicione os produtos no cardápio e abra Meu pedido para conferir e avançar."
+          >
+            Como faço um pedido?
+          </button>
+          <button
+            type="button"
+            data-resposta="Na tela de pagamento, clique em Cancelar pedido enquanto ele estiver pendente."
+          >
+            Como cancelo meu pedido?
+          </button>
+          <button
+            type="button"
+            data-resposta="Você tem 5 minutos desde a criação do pedido. Se o prazo acabar, inicie um novo pedido."
+          >
+            Qual é o prazo para pagar?
+          </button>
+        </div>
+        <p id="resposta-suporte" role="status"></p>
+      </details>
+    </dialog>
 
     <p>&copy; 2026 Laricafé. Todos os direitos reservados.</p>
 
     <a class="carrinho-flutuante" href="carrinho.html" hidden>
-      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.4 11h11.2l2.1-8H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="18" cy="19" r="1.3"/></svg>
+      <svg
+        aria-hidden="true"
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M2 3h3l2.4 11h11.2l2.1-8H6" />
+        <circle cx="9" cy="19" r="1.3" />
+        <circle cx="18" cy="19" r="1.3" />
+      </svg>
       <span>Meu pedido</span>
       <span class="carrinho-contador" aria-hidden="true" hidden></span>
     </a>
-  <script src="../js/carrinho-flutuante.js" defer></script>
-  <script src="../js/produtos.js" defer></script>
-  <script src="../js/suporte.js" defer></script>
-</body>
-
+    <script src="../js/carrinho-flutuante.js" defer></script>
+    <script src="../js/produtos.js" defer></script>
+    <script src="../js/suporte.js" defer></script>
+  </body>
 </html>
