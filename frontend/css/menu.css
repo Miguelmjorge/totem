@@ -668,3 +668,66 @@ body.pagina-inicial main {
 .perguntas-chat { margin-top: .9rem; padding-top: .65rem; border-top: 1px solid #ded6c8; }
 .perguntas-chat summary { cursor: pointer; font-weight: 650; }
 .atalho-chat:focus-visible, #suporte :focus-visible { outline: 2px solid #53392c; outline-offset: 2px; }
+
+
+/* Ajuste da tela inicial para o totem */
+body.pagina-inicial {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cabeçalho da tela inicial */
+.pagina-inicial .header-inicial {
+    padding: clamp(12px, 1.5vh, 20px) 16px;
+}
+
+/* Centraliza o conteúdo na altura disponível */
+.pagina-inicial .tela-inicial {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 1.5vh, 20px);
+    padding: clamp(12px, 2vh, 28px) 20px;
+}
+
+/* Controla a altura da logo para não esticar a página */
+.pagina-inicial .logo-inicial {
+    width: min(100vw, 650px);
+    max-width: 100%;
+    height: clamp(200px, 40dvh, 550px);
+    object-fit: contain;
+    margin: 0;
+}
+
+/* Ajusta o título */
+.pagina-inicial .tela-inicial h2 {
+    font-size: clamp(1.5rem, 3.4vw, 3rem);
+    line-height: 1.15;
+    max-width: 23ch;
+    margin: 0;
+}
+
+/* Ajusta a descrição */
+.pagina-inicial .tela-inicial p {
+    font-size: clamp(0.95rem, 1.55vw, 1.15rem);
+    line-height: 1.4;
+    max-width: 48ch;
+    margin: 0;
+}
+
+/* Botão de iniciar pedido */
+.pagina-inicial .btn-iniciar {
+    padding: 0.8rem 1.5rem;
+    min-height: 48px;
+    margin: 0;
+}
+
+/* Rodapé mais compacto */
+.pagina-inicial footer {
+    padding: clamp(10px, 1.2vh, 16px);
+}
