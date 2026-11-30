@@ -28,6 +28,10 @@ function lerCarrinho() {
 }
 
 function adicionarProduto(produto) {
+  adicionarProdutosAoCarrinho([{ ...produto, quantidade: 1 }]);
+}
+
+function adicionarProdutosAoCarrinho(produtos) {
   const pedidoEmPagamento = sessionStorage.getItem(
     "laricafePedidoEmPagamento"
   );
@@ -46,29 +50,31 @@ function adicionarProduto(produto) {
     );
   }
   const carrinho = lerCarrinho();
-  const id = Number(produto.id_produto);
+  for (const produto of produtos) {
+    const id = Number(produto.id_produto);
+    const existente = carrinho.find((item) =>
+      item.id_produto === id && (item.opcoes ?? []).length === 0
+    );
+    const quantidade = (existente?.quantidade ?? 0) + produto.quantidade;
 
-  const existente = carrinho.find((item) =>
-    item.id_produto === id &&
-    (item.opcoes ?? []).length === 0
-  );
-
-  if (existente) {
-    if (existente.quantidade >= 99) {
+    if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 99) {
       throw new Error("O limite por item é de 99 unidades.");
     }
+    if (produto.estoque !== undefined && quantidade > Number(produto.estoque)) {
+      throw new Error("Estoque insuficiente para " + produto.nome + ".");
+    }
 
-    existente.quantidade++;
-  } else {
-    carrinho.push({
+    const item = {
       id_produto: id,
       nome: produto.nome,
       descricao: produto.descricao || "",
       preco: Number(produto.preco),
       imagem: produto.imagem || "",
-      quantidade: 1,
+      quantidade,
       opcoes: [],
-    });
+    };
+    if (existente) Object.assign(existente, item);
+    else carrinho.push(item);
   }
 
   localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho));
